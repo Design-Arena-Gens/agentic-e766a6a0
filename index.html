@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Подсчет хостов для маски 255.255.255.128</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+          sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at top, #f5f7ff, #d0dcff 60%, #9fb6ff);
+      }
+      main {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 24px;
+        padding: 32px clamp(24px, 4vw, 48px);
+        max-width: 640px;
+        box-shadow: 0 18px 60px rgba(41, 72, 255, 0.18);
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(28px, 5vw, 36px);
+        color: #1a237e;
+      }
+      p {
+        margin: 0 0 12px;
+        line-height: 1.6;
+        color: #1b1b2f;
+      }
+      .formula {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: rgba(70, 89, 255, 0.12);
+        border-radius: 12px;
+        padding: 4px 10px;
+        font-weight: 600;
+        color: #283593;
+      }
+      .answer {
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(76, 175, 80, 0.18), rgba(56, 142, 60, 0.32));
+        color: #1b5e20;
+        font-size: clamp(22px, 4vw, 28px);
+        font-weight: 600;
+        text-align: center;
+      }
+      footer {
+        margin-top: 24px;
+        font-size: 14px;
+        color: rgba(21, 24, 64, 0.72);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Сколько хостов дает маска 255.255.255.128?</h1>
+      <p>
+        Маска <strong>255.255.255.128</strong> содержит <strong>25</strong> единиц, а значит
+        оставляет <strong>7</strong> битов для адресов устройств в подсети.
+      </p>
+      <p>
+        Количество адресов хостов вычисляется по формуле
+        <span class="formula">2<sup>число&#160;host&#8209;битов</sup> &#8722; 2</span>, где два адреса
+        нужно исключить: адрес сети и широковещательный.
+      </p>
+      <p>
+        Для данной маски: <span class="formula">2<sup>7</sup> &#8722; 2 = 126</span>.
+      </p>
+      <div class="answer">Ответ: 126 различных адресов компьютеров</div>
+      <footer>Рассчитано автоматически с учетом стандартных правил IPv4.</footer>
+    </main>
+    <script>
+      const resultBlock = document.querySelector('.answer');
+      const hostBits = 32 - 25;
+      const hosts = (1 << hostBits) - 2;
+      resultBlock.textContent = `Ответ: ${hosts} различных адресов компьютеров`;
+    </script>
+  </body>
+</html>
